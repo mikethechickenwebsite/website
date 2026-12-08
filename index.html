@@ -1,1 +1,1008 @@
-<h>works</h>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mike the Chicken 2 — Official Fan & Movie Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --barn-red: #dc2626;
+      --hay-gold: #f59e0b;
+      --blu-electric: #2563eb;
+      --mustard: #eab308;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fffbeb;
+      color: #1c1917;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Mike Cutout & Transformation States */
+    .mike-stage {
+      position: relative;
+      display: inline-block;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mike-stage:hover {
+      transform: scale(1.04) rotate(-1.5deg);
+    }
+
+    .mike-img {
+      transition: filter 0.45s ease, transform 0.25s ease;
+      filter: drop-shadow(0 20px 25px rgba(120, 53, 15, 0.28));
+    }
+
+    /* Yoyle Berry Metal Mode */
+    .mike-metal .mike-img {
+      filter: grayscale(100%) contrast(165%) brightness(115%) drop-shadow(0 0 22px rgba(59, 130, 246, 0.7));
+    }
+
+    /* Cluck Bounce Animation */
+    @keyframes cluckPop {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.12, 0.9) rotate(-4deg); }
+      55% { transform: scale(0.95, 1.08) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .animate-cluck {
+      animation: cluckPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Screen Shake for BFDI Scream */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-8px, 6px) rotate(-1deg); }
+      30% { transform: translate(8px, -6px) rotate(1deg); }
+      45% { transform: translate(-7px, -5px) rotate(-1deg); }
+      60% { transform: translate(7px, 5px) rotate(1deg); }
+      75% { transform: translate(-5px, 4px) rotate(0deg); }
+    }
+
+    .shake-active {
+      animation: screenShake 0.45s ease-in-out 2;
+    }
+
+    /* Floating animation for Blu Chicken & Scene 5 Michael */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-float {
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    /* Buster Sword Swing */
+    @keyframes swordSwing {
+      0% { transform: rotate(-28deg) scale(1); }
+      45% { transform: rotate(35deg) scale(1.12); }
+      100% { transform: rotate(-28deg) scale(1); }
+    }
+
+    .sword-swing {
+      animation: swordSwing 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom subtle barnyard polka/grid background */
+    .barn-pattern {
+      background-image: radial-gradient(#f59e0b 1px, transparent 1px), radial-gradient(#ea580c 1px, #fffbeb 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+  </style>
+</head>
+<body class="barn-pattern min-h-screen flex flex-col">
+
+  <!-- Top Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-amber-950/95 backdrop-blur-md text-amber-50 border-b-4 border-amber-500 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 text-white font-display font-bold text-xl shadow-md group-hover:rotate-12 transition-transform">
+          🐔2
+        </span>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl tracking-wide text-amber-300 block leading-none">MIKE THE CHICKEN 2</span>
+          <span class="text-[11px] text-amber-200/80 font-medium">Made for fun, not greed. No pay.</span>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-semibold">
+        <a href="#cast" class="px-3 py-2 rounded-xl hover:bg-amber-800/80 transition">Cast & Voices</a>
+        <a href="#storyboard" class="px-3 py-2 rounded-xl hover:bg-amber-800/80 transition">Scenes 1–5</a>
+        <a href="#trivia" class="px-3 py-2 rounded-xl hover:bg-amber-800/80 transition">Lore & Trivia</a>
+        <a href="#credits" class="px-3 py-2 rounded-xl bg-amber-500 text-amber-950 hover:bg-amber-400 transition shadow">Credits</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast / Status Banner (Replaces alert()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-sm">
+    <div class="bg-stone-900 text-amber-100 border-2 border-amber-400 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
+      <span id="toast-icon" class="text-2xl">🐔</span>
+      <p id="toast-msg" class="text-sm font-semibold leading-snug">Bawk! Mike says hello!</p>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 px-4 overflow-hidden">
+    <!-- Decorative Floating Blu Chicken String Easter Egg -->
+    <div class="hidden lg:flex flex-col items-center absolute top-0 right-12 z-10 animate-float">
+      <div class="w-1 h-16 bg-stone-400"></div>
+      <div class="bg-blue-600 text-white px-3.5 py-2 rounded-2xl shadow-lg border-2 border-blue-300 text-xs font-bold flex items-center gap-2">
+        <span>🐦 Blu Chicken</span>
+        <span class="bg-blue-800 px-1.5 py-0.5 rounded-lg text-[10px]">On a String</span>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      
+      <!-- Left Poster Pitch -->
+      <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 bg-red-600 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide shadow-md">
+          <span>🎬 OFFICIAL MOVIE HUB</span>
+          <span class="opacity-75">•</span>
+          <span>MADE FOR FUN, NOT GREED. NO PAY.</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-display font-bold text-stone-900 leading-[1.05] tracking-tight">
+          MIKE THE <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-red-600 to-amber-500">CHICKEN 2</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-stone-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+          Evil farmers, ceiling-hanging Blu Chickens, mustard-covered FF7 Buster Swords, turbo-charged cows in Yoyle City, and Yoyle Berry metal transformations. Welcome to the ultimate barnyard epic!
+        </p>
+
+        <!-- Official Link Callout Box -->
+        <div class="bg-white/95 border-2 border-amber-400 rounded-2xl p-4 shadow-md max-w-xl mx-auto lg:mx-0 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-left">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Official Movie Site Link</div>
+            <div class="font-mono font-bold text-sm sm:text-base text-stone-900 select-all" id="official-url">Mikethechicken2.netlify.app</div>
+            <div class="text-xs text-stone-600 mt-0.5">Remember to include the <span class="font-bold text-red-600 underline">2</span> in the link 🛸</div>
+          </div>
+          <button onclick="copyOfficialUrl()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-amber-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+            📋 Copy Link
+          </button>
+        </div>
+
+        <!-- Interactive Mike Controls -->
+        <div class="pt-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2.5">Interactive Mike Lab — Test Props & Power-Ups:</p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+            <button onclick="triggerCluck()" class="px-4 py-3 rounded-2xl bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 active:scale-95 text-white font-display font-bold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center gap-2">
+              <span>🔊</span> Cluck!
+            </button>
+
+            <button id="btn-sword" onclick="toggleSword()" class="px-4 py-3 rounded-2xl bg-stone-800 hover:bg-stone-700 active:scale-95 text-amber-300 border-2 border-stone-600 font-display font-bold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center gap-2">
+              <span>🗡️</span> Equip FF7 Sword
+            </button>
+
+            <button id="btn-metal" onclick="eatYoyleBerry()" class="px-4 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-display font-bold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center gap-2">
+              <span>🫐</span> Eat Yoyle Berry (Metal)
+            </button>
+
+            <button id="btn-cure" onclick="eatYellowTomato()" class="px-4 py-3 rounded-2xl bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-stone-950 border-2 border-yellow-600 font-display font-bold text-sm sm:text-base shadow-lg transition cursor-pointer flex items-center gap-2">
+              <span>🍅</span> Eat Yellow Tomato (Cure)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Centerpiece Photo of Mike -->
+      <div class="lg:col-span-5 flex flex-col items-center justify-center relative">
+        <!-- Radial Glow Backdrop -->
+        <div class="absolute inset-0 bg-gradient-to-tr from-amber-300/50 via-orange-200/40 to-red-200/40 rounded-full blur-3xl -z-10 scale-90"></div>
+
+        <!-- Status Pill Above Mike -->
+        <div id="mike-status-pill" class="mb-3 px-4 py-1.5 rounded-full bg-orange-100 border-2 border-orange-400 text-orange-900 font-bold text-xs sm:text-sm shadow-sm">
+          Status: Normal Chicken (Voice: Ramses)
+        </div>
+
+        <!-- Interactive Mike Cutout Container -->
+        <div id="mike-container" onclick="triggerCluck()" title="Click Mike to Cluck!" class="mike-stage relative w-64 sm:w-80 md:w-88 flex items-center justify-center p-2">
+          <!-- Speech Bubble Pop -->
+          <div id="cluck-bubble" class="opacity-0 scale-75 transition-all duration-200 absolute -top-4 -left-2 sm:-left-6 z-20 bg-white border-2 border-stone-900 px-3.5 py-1.5 rounded-2xl font-display font-bold text-red-600 text-base sm:text-lg shadow-md pointer-events-none">
+            BAWK!! 🐔
+          </div>
+
+          <!-- Uploaded Cutout Image of Mike -->
+          <img
+            src="hen-removebg-preview.png"
+            alt="Mike the Chicken"
+            onerror="this.onerror=null; this.src='https://placehold.co/400x520/ea580c/ffffff?text=Mike+the+Chicken';"
+            class="mike-img w-full h-auto object-contain relative z-10"
+          />
+
+          <!-- Optional FF7 Buster Sword SVG Overlay (Hidden by default) -->
+          <div id="ff7-sword-overlay" class="hidden absolute -right-6 sm:-right-10 top-6 z-20 w-44 sm:w-52 pointer-events-none origin-bottom-left" style="transform: rotate(-28deg);">
+            <svg viewBox="0 0 260 90" class="w-full h-auto drop-shadow-xl">
+              <!-- Handle -->
+              <rect x="6" y="39" width="46" height="12" rx="3" fill="#451a03" stroke="#1c1917" stroke-width="2"/>
+              <circle cx="8" cy="45" r="7" fill="#78716c" stroke="#1c1917" stroke-width="2"/>
+              <!-- Guard -->
+              <rect x="50" y="24" width="14" height="42" rx="3" fill="#57534e" stroke="#1c1917" stroke-width="2"/>
+              <!-- Giant Blade -->
+              <polygon points="64,25 225,25 252,45 225,65 64,65" fill="#94a3b8" stroke="#1e293b" stroke-width="2.5"/>
+              <!-- Fuller / Edge Highlight -->
+              <polygon points="64,25 225,25 252,45 64,45" fill="#cbd5e1" opacity="0.65"/>
+              <!-- Materia Slots -->
+              <circle cx="82" cy="45" r="5" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+              <circle cx="98" cy="45" r="5" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.5"/>
+              <!-- Mustard Splatter from Evil Pig! -->
+              <path d="M175,32 Q195,26 215,35 Q232,42 220,56 Q200,62 182,53 Q168,45 175,32 Z" fill="#eab308" opacity="0.92"/>
+              <circle cx="158" cy="52" r="5" fill="#eab308"/>
+              <circle cx="234" cy="45" r="4" fill="#eab308"/>
+            </svg>
+            <div class="text-center -mt-2">
+              <span class="bg-yellow-400 text-stone-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-stone-900 shadow">
+                MUSTARD-COVERED BUSTER SWORD
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs text-stone-500 mt-2 font-medium">👆 Click Mike or use the buttons to swing the sword & transform!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTER ROSTER & VOICE CAST SECTION -->
+  <section id="cast" class="py-14 px-4 bg-white border-y-4 border-amber-300">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-orange-600">Meet the Barnyard Legends</span>
+          <h2 class="text-3xl sm:text-4xl font-display font-bold text-stone-900 mt-1">Character Roster & Voice Cast</h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="cast-filters">
+          <button onclick="filterCast('all')" data-filter="all" class="cast-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-stone-900 text-white shadow cursor-pointer">All (6)</button>
+          <button onclick="filterCast('hero')" data-filter="hero" class="cast-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 cursor-pointer">Heroes & Allies</button>
+          <button onclick="filterCast('villain')" data-filter="villain" class="cast-filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-red-100 text-red-900 hover:bg-red-200 cursor-pointer">Villains</button>
+        </div>
+      </div>
+
+      <!-- Character Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="cast-grid">
+        
+        <!-- 1. Mike the Chicken -->
+        <article data-faction="hero" class="cast-card rounded-3xl border-2 border-orange-400 bg-gradient-to-b from-orange-50 to-white p-5 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-20 h-20 rounded-2xl bg-orange-100 border-2 border-orange-300 p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+                <img src="hen-removebg-preview.png" alt="Mike the Chicken" onerror="this.src='https://placehold.co/120x120/ea580c/ffffff?text=Mike';" class="w-full h-full object-contain" />
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-orange-500 text-white">Orange Voice Theme</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-800">he/him/that guy</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-display font-bold text-stone-900">Mike the Chicken</h3>
+            <p class="text-sm font-semibold text-orange-700 mt-0.5">Main character / good guy, or really?</p>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+              Wields an FF7 Buster Sword pulled straight from his wing, rides turbo-charged cows through Yoyle City, and turns into solid metal after eating mysterious berries.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-orange-200 text-xs space-y-1 text-stone-700">
+            <div class="flex justify-between"><span class="font-bold text-stone-500">Voice Over:</span> <span class="font-extrabold text-orange-700">Ramses</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">2D Design:</span> <span>gamer_juise :)</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">3D Design:</span> <span>freed</span></div>
+          </div>
+        </article>
+
+        <!-- 2. Michael the Chicken -->
+        <article data-faction="hero" class="cast-card rounded-3xl border-2 border-yellow-400 bg-gradient-to-b from-yellow-50 to-white p-5 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-20 h-20 rounded-2xl bg-yellow-100 border-2 border-yellow-300 p-2 flex items-center justify-center shrink-0">
+                <!-- Custom SVG for Michael the Chicken (Yellow/Golden Theme) -->
+                <svg viewBox="0 0 100 100" class="w-16 h-16">
+                  <ellipse cx="50" cy="58" rx="28" ry="24" fill="#facc15" stroke="#854d0e" stroke-width="3"/>
+                  <circle cx="52" cy="32" r="16" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+                  <polygon points="66,30 78,34 66,38" fill="#f97316" stroke="#854d0e" stroke-width="2"/>
+                  <path d="M44,16 Q48,8 53,16 Q58,9 61,17" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+                  <circle cx="57" cy="29" r="3" fill="#1c1917"/>
+                  <path d="M48,24 L61,27" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-yellow-400 text-stone-950">Yellow Voice Theme</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-800">he/him</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-display font-bold text-stone-900">Michael the Chicken</h3>
+            <p class="text-sm font-semibold text-yellow-700 mt-0.5">Mike's brother ("sounds pretty evil")</p>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+              Hates the disgusting farm, narrowly escapes the Farmer's axe thanks to Blu Chicken, and accidentally floats mid-air during midnight barnyard chaos.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-yellow-200 text-xs space-y-1 text-stone-700">
+            <div class="flex justify-between"><span class="font-bold text-stone-500">Voice Over:</span> <span class="font-extrabold text-yellow-700">Aiden / AidenH</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">2D Design:</span> <span>gamer_juise</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">3D Design:</span> <span>freed</span></div>
+          </div>
+        </article>
+
+        <!-- 3. Farmer -->
+        <article data-faction="villain" class="cast-card rounded-3xl border-2 border-red-400 bg-gradient-to-b from-red-50 to-white p-5 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-20 h-20 rounded-2xl bg-red-100 border-2 border-red-300 p-2 flex items-center justify-center shrink-0">
+                <!-- Custom SVG for Evil Farmer -->
+                <svg viewBox="0 0 100 100" class="w-16 h-16">
+                  <ellipse cx="50" cy="30" rx="34" ry="8" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                  <rect x="34" y="14" width="32" height="16" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+                  <circle cx="50" cy="52" r="18" fill="#fed7aa" stroke="#7c2d12" stroke-width="2.5"/>
+                  <path d="M38,45 L47,49 M62,45 L53,49" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="43" cy="52" r="2.5" fill="#dc2626"/>
+                  <circle cx="57" cy="52" r="2.5" fill="#dc2626"/>
+                  <path d="M41,62 Q50,56 59,62" fill="none" stroke="#7c2d12" stroke-width="2.5"/>
+                  <rect x="30" y="70" width="40" height="20" rx="6" fill="#1d4ed8"/>
+                </svg>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-red-600 text-white">Villain 1</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-800">he/him/farmer</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-display font-bold text-stone-900">Farmer</h3>
+            <p class="text-sm font-semibold text-red-700 mt-0.5">Main villain ("acts very EVIL")</p>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+              Constantly threatens to send the chickens to "the landlord" or "the chungla." Temporarily erased by Blu Chicken's portal powers before returning at night.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-red-200 text-xs space-y-1 text-stone-700">
+            <div class="flex justify-between"><span class="font-bold text-stone-500">Voice Over:</span> <span class="font-extrabold text-red-700">gamer_juise</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">2D Design:</span> <span>gamerjuise</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">3D Design:</span> <span>freed</span></div>
+          </div>
+        </article>
+
+        <!-- 4. Blu Chicken -->
+        <article data-faction="hero" class="cast-card rounded-3xl border-2 border-blue-500 bg-gradient-to-b from-blue-50 to-white p-5 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-20 h-20 rounded-2xl bg-blue-100 border-2 border-blue-300 p-2 flex items-center justify-center shrink-0">
+                <!-- Custom SVG for Blu Chicken on a String -->
+                <svg viewBox="0 0 100 100" class="w-16 h-16">
+                  <line x1="50" y1="0" x2="50" y2="22" stroke="#57534e" stroke-width="2.5" stroke-dasharray="3,2"/>
+                  <ellipse cx="50" cy="62" rx="26" ry="22" fill="#2563eb" stroke="#1e3a8a" stroke-width="3"/>
+                  <circle cx="50" cy="36" r="15" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/>
+                  <polygon points="63,34 75,38 63,42" fill="#facc15" stroke="#1e3a8a" stroke-width="2"/>
+                  <circle cx="55" cy="33" r="3" fill="#ffffff"/>
+                  <circle cx="56" cy="33" r="1.5" fill="#0f172a"/>
+                </svg>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-600 text-white">Blue Voice Theme</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-800">pronouns: any</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-display font-bold text-stone-900">Blu Chicken</h3>
+            <p class="text-sm font-semibold text-blue-700 mt-0.5">Hero of the farm / Narrator</p>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+              "Most likely not final design." Hangs from the barn ceiling by a string, controls Blu Chicken's portal, and erases the Farmer right before the axe falls!
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-blue-200 text-xs space-y-1 text-stone-700">
+            <div class="flex justify-between"><span class="font-bold text-stone-500">Voice Over:</span> <span class="font-extrabold text-blue-700">freed / fred</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">2D & 3D Design:</span> <span>freed / fred</span></div>
+          </div>
+        </article>
+
+        <!-- 5. Evil Pig (Angry Pig) -->
+        <article data-faction="villain" class="cast-card rounded-3xl border-2 border-pink-400 bg-gradient-to-b from-pink-50 to-white p-5 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-20 h-20 rounded-2xl bg-pink-100 border-2 border-pink-300 p-2 flex items-center justify-center shrink-0">
+                <!-- Custom SVG for Evil Pig + Mustard -->
+                <svg viewBox="0 0 100 100" class="w-16 h-16">
+                  <circle cx="50" cy="54" r="28" fill="#f472b6" stroke="#9d174d" stroke-width="3"/>
+                  <ellipse cx="50" cy="60" rx="12" ry="8" fill="#fbcfe8" stroke="#9d174d" stroke-width="2"/>
+                  <circle cx="46" cy="60" r="2" fill="#831843"/>
+                  <circle cx="54" cy="60" r="2" fill="#831843"/>
+                  <path d="M34,42 L45,47 M66,42 L55,47" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="40" cy="49" r="2.5" fill="#1c1917"/>
+                  <circle cx="60" cy="49" r="2.5" fill="#1c1917"/>
+                  <!-- Mustard Drip -->
+                  <path d="M62,32 Q72,42 66,54 Q61,46 62,32 Z" fill="#eab308"/>
+                </svg>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-pink-600 text-white">Villain 2</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-800">pronouns: any</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-display font-bold text-stone-900">Evil Pig (Angry Pig)</h3>
+            <p class="text-sm font-semibold text-pink-700 mt-0.5">Barn invader & mustard fountain</p>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+              Laughs evilly upon invading the barn, triggers a simultaneous BFDI scream, gets bashed by Mike's FF7 sword, and owns Evil Pig's secret bunker.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-pink-200 text-xs space-y-1 text-stone-700">
+            <div class="flex justify-between"><span class="font-bold text-stone-500">Voice Over:</span> <span class="font-extrabold text-pink-700">Suab</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">2D Design:</span> <span>gamer_juise (henry)</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">3D Design:</span> <span>freed</span></div>
+          </div>
+        </article>
+
+        <!-- 6. Cow -->
+        <article data-faction="hero" class="cast-card rounded-3xl border-2 border-emerald-400 bg-gradient-to-b from-emerald-50 to-white p-5 shadow-md hover:shadow-xl transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-20 h-20 rounded-2xl bg-emerald-100 border-2 border-emerald-300 p-2 flex items-center justify-center shrink-0">
+                <!-- Custom SVG for Chill Cow -->
+                <svg viewBox="0 0 100 100" class="w-16 h-16">
+                  <rect x="24" y="34" width="52" height="44" rx="16" fill="#ffffff" stroke="#1c1917" stroke-width="3"/>
+                  <circle cx="38" cy="46" r="6" fill="#1c1917"/>
+                  <circle cx="64" cy="52" r="5" fill="#1c1917"/>
+                  <ellipse cx="50" cy="64" rx="18" ry="11" fill="#fbcfe8" stroke="#1c1917" stroke-width="2.5"/>
+                  <circle cx="44" cy="64" r="2" fill="#1c1917"/>
+                  <circle cx="56" cy="64" r="2" fill="#1c1917"/>
+                  <circle cx="38" cy="48" r="2.5" fill="#1c1917"/>
+                  <circle cx="62" cy="48" r="2.5" fill="#1c1917"/>
+                  <polygon points="28,34 20,24 34,28" fill="#d6d3d1" stroke="#1c1917" stroke-width="2"/>
+                  <polygon points="72,34 80,24 66,28" fill="#d6d3d1" stroke="#1c1917" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-600 text-white">Chill Guy</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-200 text-stone-800">he/him</span>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-display font-bold text-stone-900">Cow</h3>
+            <p class="text-sm font-semibold text-emerald-700 mt-0.5">"sup guys" • Turbo getaway ride</p>
+            <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+              Gets slapped into turbo mode ("MOOO!!!"), crashes through two Yoyle City toy stores, and saves Metal Mike by shoving a yellow tomato into his beak.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-emerald-200 text-xs space-y-1 text-stone-700">
+            <div class="flex justify-between"><span class="font-bold text-stone-500">Voice Over:</span> <span class="font-extrabold text-emerald-700">Aiden</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">2D Design:</span> <span>gamer_juise (henry)</span></div>
+            <div class="flex justify-between"><span class="font-bold text-stone-500">3D Design:</span> <span>freed</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SCENE STORYBOARD (SCENES 1-5) -->
+  <section id="storyboard" class="py-16 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-red-600">Complete Plot Breakdown</span>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-stone-900 mt-1">Interactive Movie Storyboard (Scenes 1–5)</h2>
+        <p class="text-sm text-stone-600 mt-1">Click any scene below to read the plot beats, behind-the-scenes trivia, and trigger sound effects!</p>
+      </div>
+
+      <!-- Scene Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-6" id="scene-tabs">
+        <button onclick="selectScene(1)" data-scene="1" class="scene-tab px-3 py-3 rounded-2xl font-display font-bold text-sm bg-red-600 text-white shadow-md transition cursor-pointer">
+          Scene 1: Cooked
+        </button>
+        <button onclick="selectScene(2)" data-scene="2" class="scene-tab px-3 py-3 rounded-2xl font-display font-bold text-sm bg-white text-stone-800 border-2 border-amber-300 hover:bg-amber-100 transition cursor-pointer">
+          Scene 2: Hero
+        </button>
+        <button onclick="selectScene(3)" data-scene="3" class="scene-tab px-3 py-3 rounded-2xl font-display font-bold text-sm bg-white text-stone-800 border-2 border-amber-300 hover:bg-amber-100 transition cursor-pointer">
+          Scene 3: Evil Pig
+        </button>
+        <button onclick="selectScene(4)" data-scene="4" class="scene-tab px-3 py-3 rounded-2xl font-display font-bold text-sm bg-white text-stone-800 border-2 border-amber-300 hover:bg-amber-100 transition cursor-pointer">
+          Scene 4: Cow Ride
+        </button>
+        <button onclick="selectScene(5)" data-scene="5" class="scene-tab col-span-2 sm:col-span-1 px-3 py-3 rounded-2xl font-display font-bold text-sm bg-white text-stone-800 border-2 border-amber-300 hover:bg-amber-100 transition cursor-pointer">
+          Scene 5: Night Rest
+        </button>
+      </div>
+
+      <!-- Active Scene Stage Card -->
+      <div id="scene-display" class="bg-white rounded-3xl border-4 border-amber-400 p-6 sm:p-8 shadow-xl">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTION TRIVIA & WORLD LOCATIONS -->
+  <section id="trivia" class="py-14 px-4 bg-amber-950 text-amber-50">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Behind the Scenes & Lore</span>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white mt-1">Production Trivia & Secret Locations</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-amber-900/70 border border-amber-700 rounded-3xl p-5">
+          <div class="text-3xl mb-2">🖥️</div>
+          <h3 class="font-display font-bold text-lg text-amber-300">PC Render Marathons</h3>
+          <p class="text-xs sm:text-sm text-amber-100/90 mt-1.5 leading-relaxed">
+            Scene 2 ("Saved by an Unexpected Hero") took <span class="font-bold text-white">4 full days to animate</span> and <span class="font-bold text-white">1.5 to 2 hours</span> straight to render on PC!
+          </p>
+        </div>
+
+        <div class="bg-amber-900/70 border border-amber-700 rounded-3xl p-5">
+          <div class="text-3xl mb-2">🎨</div>
+          <h3 class="font-display font-bold text-lg text-amber-300">Canva Character Art</h3>
+          <p class="text-xs sm:text-sm text-amber-100/90 mt-1.5 leading-relaxed">
+            Iconic 2D character designs were crafted in Canva by <span class="font-bold text-white">gamer_juise</span>, while <span class="font-bold text-white">freed</span> brought the 3D models and portal effects to life.
+          </p>
+        </div>
+
+        <div class="bg-amber-900/70 border border-amber-700 rounded-3xl p-5">
+          <div class="text-3xl mb-2">⏪</div>
+          <h3 class="font-display font-bold text-lg text-amber-300">Audio Sync Pro-Tip</h3>
+          <p class="text-xs sm:text-sm text-amber-100/90 mt-1.5 leading-relaxed">
+            Notice the audio drifting slightly out of sync while watching? Official fix from the creators: <span class="font-bold text-amber-300">"just rewind a few seconds if that happens."</span>
+          </p>
+        </div>
+
+        <div class="bg-amber-900/70 border border-amber-700 rounded-3xl p-5">
+          <div class="text-3xl mb-2">🌀</div>
+          <h3 class="font-display font-bold text-lg text-amber-300">Portals & Bunkers</h3>
+          <p class="text-xs sm:text-sm text-amber-100/90 mt-1.5 leading-relaxed">
+            Key lore hubs include <span class="font-bold text-blue-300">Blu Chicken's Portal</span>, <span class="font-bold text-pink-300">Evil Pig's Bunker</span>, and two wrecked <span class="font-bold text-yellow-300">Yoyle City Toy Stores</span>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL MOVIE CREDITS ROLL -->
+  <footer id="credits" class="py-14 px-4 bg-stone-950 text-stone-200 border-t-4 border-amber-500 mt-auto">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest mb-2">
+          Official End Credits
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold text-white">Mike the Chicken 2 — Production Team</h2>
+        <p class="text-sm text-amber-300 font-semibold mt-1">"This movie is made for fun, not greed. No pay."</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+        <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Core Team</div>
+          <div class="font-semibold text-white mt-1">gamer_juise, AidenH, freed, Ramses, Suab</div>
+        </div>
+
+        <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-orange-400">2D Animation</div>
+          <div class="font-semibold text-white mt-1">gamer_juise, AidenH, Ramses</div>
+        </div>
+
+        <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-400">3D Animation & Sound Effects</div>
+          <div class="font-semibold text-white mt-1">freed / freedW</div>
+        </div>
+
+        <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-pink-400">Music Recording</div>
+          <div class="font-semibold text-white mt-1">gamer_juise, SuabK</div>
+        </div>
+
+        <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-yellow-400">Plot & Post Processing</div>
+          <div class="font-semibold text-white mt-1">Plot: gamer_juiseD, AidenH<br/>Post Processing: gamer_juise</div>
+        </div>
+
+        <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-4">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pre-Check Team</div>
+          <div class="font-semibold text-white mt-1">Ramses, Elvis, SuabK, FinleyB</div>
+        </div>
+
+        <div class="bg-stone-900/90 border border-stone-800 rounded-2xl p-4 sm:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-400 block">Advertise Team (In School) & Socials</span>
+            <span class="font-semibold text-white">School Promo: Ramses, gamer_juiseD • YouTube: gamerjuise • TikTok: AidenH • Souvenirs: freed (maybe)</span>
+          </div>
+          <span class="text-xs font-mono bg-stone-800 px-3 py-1.5 rounded-xl text-amber-300 border border-stone-700 shrink-0">
+            Mikethechicken2.netlify.app 🛸
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Sound & UI Script -->
+  <script>
+    // Web Audio API Synthesizer for Clucks, BFDI Scream, Cow Moo, Sword Slash, and Metal Clank
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // Toast notification helper (never uses alert())
+    let toastTimer = null;
+    function showToast(msg, icon = '🐔') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // Copy official link using execCommand fallback
+    function copyOfficialUrl() {
+      const text = 'Mikethechicken2.netlify.app';
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied "Mikethechicken2.netlify.app" — remember the 2! 🛸', '📋');
+      } catch (e) {
+        showToast('Link: Mikethechicken2.netlify.app (include the 2!)', '🛸');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Synthesize Chicken Cluck Sound
+    function playCluckSound() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const notes = [380, 520, 310];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          const start = now + idx * 0.085;
+          osc.frequency.setValueAtTime(freq, start);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.65, start + 0.07);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.18, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.075);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.08);
+        });
+      } catch (e) {}
+    }
+
+    // Synthesize Dramatic BFDI Scream ("AHHHHHHHHHHHH")
+    function playBfdiScream() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.linearRampToValueAtTime(780, now + 0.25);
+        osc.frequency.linearRampToValueAtTime(690, now + 0.85);
+
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.05);
+        gain.gain.setValueAtTime(0.2, now + 0.65);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.92);
+      } catch (e) {}
+
+      document.body.classList.remove('shake-active');
+      void document.body.offsetWidth;
+      document.body.classList.add('shake-active');
+      showToast('AHHHHHHHHHHHH!! (Simultaneous BFDI Scream!)', '😱');
+    }
+
+    // Synthesize Cow Moo ("MOOO!!!")
+    function playCowMoo() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(145, now);
+        osc.frequency.linearRampToValueAtTime(125, now + 0.45);
+        osc.frequency.linearRampToValueAtTime(105, now + 0.85);
+
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.92);
+      } catch (e) {}
+      showToast('MOOO!!! Cow enters Yoyle City turbo mode!', '🐄');
+    }
+
+    // Synthesize Sword Bash
+    function playSwordBash() {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.25);
+
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.27);
+      } catch (e) {}
+      showToast('CLANG! Bashed Evil Pig with the FF7 Buster Sword (now covered in mustard)!', '🗡️');
+    }
+
+    // Interactive Mike State
+    let isMetal = false;
+    let hasSword = false;
+
+    function triggerCluck() {
+      const container = document.getElementById('mike-container');
+      const bubble = document.getElementById('cluck-bubble');
+      container.classList.remove('animate-cluck');
+      void container.offsetWidth;
+      container.classList.add('animate-cluck');
+
+      bubble.textContent = isMetal ? 'CLANG-BAWK! 🔩' : 'BAWK!! 🐔';
+      bubble.classList.remove('opacity-0', 'scale-75');
+      bubble.classList.add('opacity-100', 'scale-100');
+
+      playCluckSound();
+
+      setTimeout(() => {
+        bubble.classList.add('opacity-0', 'scale-75');
+        bubble.classList.remove('opacity-100', 'scale-100');
+      }, 750);
+    }
+
+    function toggleSword() {
+      hasSword = !hasSword;
+      const overlay = document.getElementById('ff7-sword-overlay');
+      const btn = document.getElementById('btn-sword');
+      if (hasSword) {
+        overlay.classList.remove('hidden');
+        overlay.classList.remove('sword-swing');
+        void overlay.offsetWidth;
+        overlay.classList.add('sword-swing');
+        btn.innerHTML = '<span>🗡️</span> Unequip FF7 Sword';
+        playSwordBash();
+      } else {
+        overlay.classList.add('hidden');
+        btn.innerHTML = '<span>🗡️</span> Equip FF7 Sword';
+        showToast('Mike tucked the FF7 Buster Sword back into his wing.', '🪶');
+      }
+    }
+
+    function eatYoyleBerry() {
+      isMetal = true;
+      const container = document.getElementById('mike-container');
+      const pill = document.getElementById('mike-status-pill');
+      container.classList.add('mike-metal');
+      pill.textContent = 'Status: Yoyle Metal Statue Mode! (Feed Yellow Tomato to cure)';
+      pill.className = 'mb-3 px-4 py-1.5 rounded-full bg-blue-900 border-2 border-blue-400 text-blue-100 font-bold text-xs sm:text-sm shadow-sm';
+      triggerCluck();
+      showToast('Mike ate a Yoyle Berry and turned into a solid METAL STATUE!', '🫐');
+    }
+
+    function eatYellowTomato() {
+      const container = document.getElementById('mike-container');
+      const pill = document.getElementById('mike-status-pill');
+      container.classList.remove('mike-metal');
+      pill.textContent = 'Status: Normal Chicken (Cured by Yellow Tomato!)';
+      pill.className = 'mb-3 px-4 py-1.5 rounded-full bg-orange-100 border-2 border-orange-400 text-orange-900 font-bold text-xs sm:text-sm shadow-sm';
+      if (isMetal) {
+        isMetal = false;
+        triggerCluck();
+        showToast('Cow shoved a Yellow Tomato into Mike’s beak — Metal Mode cured!', '🍅');
+      } else {
+        triggerCluck();
+        showToast('Mike munched a Yellow Tomato! Tasty & refreshing.', '🍅');
+      }
+    }
+
+    // Cast Filtering
+    function filterCast(faction) {
+      const cards = document.querySelectorAll('.cast-card');
+      const buttons = document.querySelectorAll('.cast-filter-btn');
+
+      buttons.forEach(btn => {
+        if (btn.dataset.filter === faction) {
+          btn.classList.add('ring-2', 'ring-offset-2', 'ring-amber-500');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-2', 'ring-amber-500');
+        }
+      });
+
+      cards.forEach(card => {
+        if (faction === 'all' || card.dataset.faction === faction) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Storyboard Data for Scenes 1-5
+    const scenesData = {
+      1: {
+        number: 'Scene 1',
+        title: 'Cooked',
+        badge: 'Opening Conflict',
+        badgeColor: 'bg-red-600 text-white',
+        quote: '“i hate this farm it’s so disgusting..” — Michael the Chicken',
+        summary: 'Michael complains bitterly about life on the dirty farm. Suddenly, the EVIL Farmer grabs Michael and threatens to send both Michael and Mike straight to "the landlord" if they keep acting up!',
+        highlights: [
+          'Features Michael (voiced by AidenH) venting about the barnyard conditions.',
+          'Establishes the Farmer (voiced by gamer_juise) as Villain 1.',
+          'Sets up the ominous threat of "the landlord".'
+        ],
+        trivia: 'Character designs for the farm were assembled using Canva before animation.',
+        actionLabel: '🔊 Play Farmer Threat Cluck',
+        actionFn: 'triggerCluck()'
+      },
+      2: {
+        number: 'Scene 2',
+        title: 'Saved by an Unexpected Hero',
+        badge: 'Blu Chicken Debut',
+        badgeColor: 'bg-blue-600 text-white',
+        quote: '“i can save you, mike” — Blu Chicken',
+        summary: 'At the tree stump, the Farmer raises his axe high over Michael. Just before impact, Blu Chicken drops down from the barn rafters hanging by a string and uses portal powers to erase the Farmer!',
+        highlights: [
+          'Blu Chicken (voiced by freed / fred) swings in from the ceiling rafters on a string.',
+          'Uses Blu Chicken’s Portal to vanish the Farmer right in time.',
+          'Acts as both hero of the farm and narrator.'
+        ],
+        trivia: 'Behind-the-scenes feat: This scene took 4 full days to animate and 1.5 to 2 hours to render on PC!',
+        actionLabel: '🌀 Trigger Blu Portal Cluck',
+        actionFn: 'triggerCluck()'
+      },
+      3: {
+        number: 'Scene 3',
+        title: 'A Talk with the Pig',
+        badge: 'Boss Battle',
+        badgeColor: 'bg-pink-600 text-white',
+        quote: '“AHHHHHHHHHHHH” — Simultaneous BFDI Scream',
+        summary: 'Evil Pig (Angry Pig) invades the barn with an evil laugh. Both sides unleash a deafening simultaneous BFDI scream before Mike pulls a massive FF7 Buster Sword out of his wing and bashes Evil Pig—covering the blade in mustard!',
+        highlights: [
+          'Evil Pig (voiced by Suab) invades from Evil Pig’s Bunker.',
+          'Iconic simultaneous BFDI scream shakes the entire barn.',
+          'Mike equips the FF7 Buster Sword and leaves it drenched in yellow mustard.'
+        ],
+        trivia: 'Try clicking "Equip FF7 Sword" in the hero section above to see Mike’s mustard-splattered blade!',
+        actionLabel: '😱 Trigger BFDI Scream!',
+        actionFn: 'playBfdiScream()'
+      },
+      4: {
+        number: 'Scene 4',
+        title: 'A Ride on the Cow',
+        badge: 'Yoyle City Chaos',
+        badgeColor: 'bg-emerald-600 text-white',
+        quote: '“sup guys” → *SLAP* → “MOOO!!!”',
+        summary: 'Mike and Michael slap the chill Cow ("sup guys") into hyper-drive ("MOOO!!!"), riding him straight through Yoyle City and crashing through two toy stores! Mike eats a mysterious Yoyle Berry and turns into a solid metal statue until Cow shoves a yellow tomato in his mouth to cure him.',
+        highlights: [
+          'Cow (voiced by Aiden) becomes a high-speed getaway vehicle.',
+          'Two Yoyle City toy stores are completely demolished in the joyride.',
+          'Yoyle Berry turns Mike metallic; a Yellow Tomato reverses the transformation.'
+        ],
+        trivia: 'Test both the Yoyle Berry Metal Mode and the Yellow Tomato Cure on Mike at the top of the page!',
+        actionLabel: '🐄 Trigger Cow "MOOO!!!"',
+        actionFn: 'playCowMoo()'
+      },
+      5: {
+        number: 'Scene 5',
+        title: 'A Night’s Rest',
+        badge: 'Cliffhanger Finale',
+        badgeColor: 'bg-amber-600 text-white',
+        quote: '“...the chungla!” — Angry Farmer at the Window',
+        summary: 'Exhausted back at the farm, Mike punches a hay bale into a comfy bed. During a midnight ruckus, Michael inexplicably floats in mid-air, waking up the entire barnyard—until the furious Farmer flips on his bedroom window light and threatens "the chungla"!',
+        highlights: [
+          'Mike crafts a hay-bale bed with a single punch.',
+          'Midnight barnyard commotion causes Michael to levitate.',
+          'Farmer returns at the window with his ultimate threat: "the chungla".'
+        ],
+        trivia: 'If audio drifts slightly out of sync by Scene 5, the team recommends rewinding a few seconds!',
+        actionLabel: '🗡️ Bash Hay Bale Sound',
+        actionFn: 'playSwordBash()'
+      }
+    };
+
+    function selectScene(num) {
+      const s = scenesData[num];
+      const tabs = document.querySelectorAll('.scene-tab');
+      tabs.forEach(t => {
+        if (Number(t.dataset.scene) === num) {
+          t.className = 'scene-tab px-3 py-3 rounded-2xl font-display font-bold text-sm bg-red-600 text-white shadow-md transition cursor-pointer';
+        } else {
+          t.className = 'scene-tab px-3 py-3 rounded-2xl font-display font-bold text-sm bg-white text-stone-800 border-2 border-amber-300 hover:bg-amber-100 transition cursor-pointer';
+        }
+      });
+
+      const display = document.getElementById('scene-display');
+      display.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${s.badgeColor}">${s.number}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">${s.badge}</span>
+          </div>
+          <button onclick="${s.actionFn}" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-95 text-amber-300 font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+            ${s.actionLabel}
+          </button>
+        </div>
+
+        <h3 class="text-2xl sm:text-3xl font-display font-bold text-stone-900 mb-3">${s.title}</h3>
+
+        <blockquote class="bg-amber-50 border-l-4 border-amber-500 px-4 py-3 rounded-r-2xl font-display font-semibold text-base sm:text-lg text-amber-950 mb-4">
+          ${s.quote}
+        </blockquote>
+
+        <p class="text-stone-700 text-sm sm:text-base leading-relaxed mb-5">
+          ${s.summary}
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-stone-500 mb-2">Key Scene Beats</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-stone-700 list-disc list-inside">
+              ${s.highlights.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 flex flex-col justify-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700 mb-1">🎬 Production & Lore Note</div>
+            <p class="text-xs sm:text-sm text-blue-950 font-medium leading-relaxed">
+              ${s.trivia}
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Initialize Scene 1 on load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectScene(1);
+    });
+  </script>
+</body>
+</html>
